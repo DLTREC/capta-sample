@@ -1,0 +1,57 @@
+name: Windows · prueba de captura
+
+on:
+  push:
+    branches: [windows]
+    paths: ['windows/**', '.github/workflows/windows.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: false
+          install: mingw-w64-x86_64-gcc
+
+      - name: Compilar y correr las pruebas del núcleo
+        shell: msys2 {0}
+        run: |
+          cd windows
+          mkdir -p dist
+          gcc -O2 -s -Wall -Wno-unused-function -municode -static -o dist/capta-probe.exe src/capta_probe.c -lole32 -lm
+          gcc -O2 -Wno-unused-function -o dist/test_core.exe tests/test_core.c -lm
+          ./dist/test_core.exe
+          gcc -O2 -o dist/test_drift.exe tests/test_drift.c -lm
+          ./dist/test_drift.exe
+          cp LEEME-prueba.txt dist/LEEME.txt
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generar y chequear el WAV de prueba
+        shell: bash
+        run: |
+          pip install --quiet numpy
+          python windows/tests/test_signal.py make "windows/dist/Capta prueba 90s.wav"
+          python windows/tests/test_signal.py check "windows/dist/Capta prueba 90s.wav"
+
+      - name: Arranca en Windows (el servidor no tiene placa de audio)
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $p = Start-Process -FilePath windows/dist/capta-probe.exe -PassThru -RedirectStandardOutput out.txt
+          Start-Sleep -Seconds 5
+          Stop-Process -Id $p.Id -Force
+          Get-Content out.txt -Raw
+          Get-Content "windows/dist/Capta Capturas/capta-probe-log.txt" -Raw

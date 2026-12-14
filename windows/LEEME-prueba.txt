@@ -1,0 +1,47 @@
+CAPTA PARA WINDOWS · BUILD 1 (prueba de captura)
+================================================
+
+OJO: es una prueba. Todavía no se probó en una PC con Windows real;
+ustedes son los primeros.
+
+Qué hace: escucha todo lo que suena en la PC, guarda siempre los últimos 60 s
+y los exporta en WAV 24 bit. Todavía no tiene BPM, tono, slicer ni interfaz.
+
+Teclas (con la ventana negra al frente):
+  C  capturar los últimos 60 s
+  R  grabar desde ahora / parar
+  Q  salir
+
+Todo queda en la carpeta "Capta Capturas", al lado del .exe, junto con
+el log "capta-probe-log.txt".
+
+ANTES DE PROBAR
+1. Descomprimí el zip en una carpeta común (por ejemplo, el Escritorio).
+   No lo abras desde adentro del zip.
+2. Volumen de Windows y del reproductor al 100 %. Si te molesta el volumen,
+   bajá los parlantes o la perilla de la placa, no Windows.
+3. Desactivá las "Mejoras de audio" y el "Sonido espacial" de la salida que
+   uses (Configuración > Sistema > Sonido > tu salida).
+4. Cerrá todo lo que pueda sonar (WhatsApp, notificaciones, navegador).
+5. No cambies la salida de audio durante la prueba.
+
+ABRIRLO
+Doble clic en capta-probe.exe. Como no está firmado, Windows puede mostrar
+"Windows protegió su PC": tocá "Más información" y después "Ejecutar de todas formas".
+Arriba vas a ver la salida, los Hz, y "buffer" subiendo hasta 60.0 s.
+
+PRUEBA 1 · captura mientras suena
+- Reproducí "Capta prueba 90s.wav" (son bips cortos, uno por segundo).
+- Cuando el reproductor marque más o menos 1:15, apretá C.
+
+PRUEBA 2 · captura después de una pausa (la más importante)
+- Reproducí el archivo otra vez, hasta el final.
+- Cuando termine, esperá unos 20 segundos sin que suene nada y apretá C.
+  La captura tiene que terminar con ~20 s de silencio.
+
+PRUEBA 3 · grabar hacia adelante (opcional)
+- Apretá R, reproducí cualquier cosa unos 10 segundos y apretá R otra vez.
+
+Al final apretá Q y mandame todo lo que haya en "Capta Capturas"
+(los WAV y capta-probe-log.txt). Si podés, contame qué PC y qué placa
+o salida de audio usaste.
